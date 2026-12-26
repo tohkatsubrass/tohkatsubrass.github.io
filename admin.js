@@ -231,7 +231,7 @@ const css = `
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  vertical-align: middle !important;
+  vertical-align: baseline !important;
   margin-left: 9px !important;
   padding: 0 !important;
   border: 0 !important;
