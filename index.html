@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width,initial-scale=1">
         <title>TOHKATSU BRASS</title>
         <style>
-            /* 日本語フォント */
+            /* 日本語フォント：日本語文字だけに適用し、英字は Arial を使用 */
             @font-face {
                 font-family: "BrushTappitsu";
                 src: url("g_brushtappitsu_freeB.ttf") format("truetype");
@@ -39,6 +39,7 @@
                 box-sizing: border-box;
             }
             body {
+                font-family: 'SiteGothic', Arial, sans-serif;
                 margin: 0;
                 line-height: 1.85;
                 font-family: 'SiteGothic', Arial, sans-serif;
@@ -52,24 +53,19 @@
             .wrap {
                 max-width: 1120px;
                 margin: auto;
-                padding: 0 18px;
+                padding: 0 28px;
             }
             .head {
-                position: sticky;
-                top: 0;
-                z-index: 1000;
                 width: 100%;
                 max-width: none;
                 padding: 0;
                 border-bottom: 1px solid var(--line);
-                background: var(--bg);
             }
             .head-inner {
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
                 min-height: 0;
-                gap: 15px;
                 padding-top: 22px;
                 padding-bottom: 22px;
             }
@@ -91,14 +87,12 @@
             }
             nav {
                 display: flex;
-                gap: 10px;
-                flex-wrap: wrap;
-                justify-content: flex-end;
-                font-size: 9px;
+                gap: 25px;
+                font-size: 10px;
                 letter-spacing: .12em;
             }
             .hero {
-                min-height: 430px;
+                min-height: 490px;
                 background-size: cover;
                 background-position: center;
                 display: flex;
@@ -133,7 +127,7 @@
                 color: #e2c9a9;
             }
             .section {
-                padding: 48px 0;
+                padding: 65px 0;
             }
             .section h2 {
                 font: 900 27px "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
@@ -142,23 +136,17 @@
             }
             .news {
                 display: grid;
-                grid-template-columns: 1fr;
+                grid-template-columns: 1fr 1fr;
                 gap: 0 35px;
                 border-top: 1px solid var(--line);
             }
             .news article {
                 padding: 17px 0;
                 border-bottom: 1px solid var(--line);
-                cursor: pointer;
-                transition: color .2s ease;
             }
             time {
-                display: flex;
-                align-items: center;
-                flex-wrap: wrap;
                 font-size: 10px;
                 color: var(--muted);
-                line-height: 1.4;
             }
             .news h3 {
                 font: 700 15px 'SiteGothic', Arial, sans-serif;
@@ -174,13 +162,13 @@
             }
             .feature {
                 display: grid;
-                grid-template-columns: 1fr;
-                gap: 20px;
+                grid-template-columns: 1fr 1fr;
+                gap: 40px;
                 align-items: center;
             }
             .feature img {
                 width: 100%;
-                height: 220px;
+                height: 300px;
                 object-fit: cover;
             }
             .muted {
@@ -226,13 +214,13 @@
             }
             .foot-links {
                 width: min(100%, 560px);
-                display: flex;
-                flex-flow: row nowrap;
-                justify-content: space-between;
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
                 align-items: center;
                 gap: clamp(12px, 3vw, 30px);
                 padding: 0 12px;
                 white-space: nowrap;
+                text-align: center;
             }
             .foot-links a,
             .foot-share-button {
@@ -302,19 +290,47 @@
                 .foot-sitemap { min-height: 82px; }
                 .foot-links {
                     width: 100%;
-                    justify-content: space-between;
+                    grid-template-columns: repeat(3, minmax(0, 1fr));
                     gap: clamp(8px, 3vw, 18px);
                     padding: 0;
+                    text-align: center;
                 }
                 .foot-links a { font-size: clamp(8px, 2.5vw, 10px); letter-spacing: .06em; }
                 .foot-instagram { padding: 0; }
                 .foot-instagram-heading { margin-bottom: 14px; }
                 .foot-instagram-groups { padding-left: 36px; margin-top: 0; }
-                .foot-copyright {
-                    font-size: 8px;
-                    text-align: center;
-                }
+                .foot-copyright { text-align: center; }
                 .foot-bottom { margin-top: 28px; }
+                .foot-copyright { font-size: 8px; }
+            }
+            .wrap {
+                padding: 0 18px;
+            }
+            .head-inner {
+                align-items: center;
+                gap: 15px;
+            }
+            nav {
+                gap: 10px;
+                flex-wrap: wrap;
+                justify-content: flex-end;
+                font-size: 9px;
+            }
+            .hero {
+                min-height: 430px;
+            }
+            .section {
+                padding: 48px 0;
+            }
+            .news {
+                grid-template-columns: 1fr;
+            }
+            .feature {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .feature img {
+                height: 220px;
             }
             /* カルーセル */
             .carousel {
@@ -511,6 +527,7 @@
                 padding-top: 24px;
                 line-height: 2.2;
             }
+            .news article { cursor: pointer; transition: color .2s ease; }
             .news article:hover { color: var(--accent); }
             .news article:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
             /* ホームの演奏会情報：開催日を記事の左側に配置 */
@@ -551,6 +568,11 @@
             #concert-news .concert-event-content { min-width: 0; }
             #concert-news .concert-event-content h3 { margin-top: 0; }
             .back-link { display: inline-block; margin-top: 30px; font-size: 12px; color: var(--accent); }
+            /* ヘッダー右側のナビゲーション */
+            .head {
+                position: relative;
+                z-index: 1000;
+            }
             .head nav {
                 font-size: 13px;
                 gap: 18px;
@@ -558,6 +580,12 @@
             }
 
             /* ハンバーガーメニュー */
+            .head {
+                position: sticky;
+                top: 0;
+                z-index: 1000;
+                background: var(--bg);
+            }
             .menu-toggle {
                 position: relative;
                 z-index: 2;
@@ -645,13 +673,6 @@
                 .head nav.site-menu a {
                     transition: none;
                 }
-            }
-            /* お知らせと演奏会情報の間隔を調整 */
-            #news {
-                padding-bottom: 30px;
-            }
-            #concert {
-                padding-top: 30px;
             }
         </style>
     </head>
@@ -929,7 +950,7 @@
             let currentSlide = 0;
             let autoPlay;
 
-            // 写真の枚数に応じてインジケーターを生成する。
+            // 写真の枚数に合わせてページ表示の丸を自動生成する。
             slides.forEach((slide, index) => {
                 const indicator = document.createElement('button');
                 indicator.type = 'button';
@@ -952,7 +973,8 @@
                 });
             }
 
-            // 自動再生タイマーを更新する。
+            // 自動再生は常にタイマーを1つだけ保持する。
+            // setIntervalの重複や、スクロール時のマウスイベントによる停止を防ぐ。
             function startAutoPlay() {
                 window.clearTimeout(autoPlay);
                 autoPlay = window.setTimeout(() => {
@@ -975,6 +997,7 @@
                 restartAutoPlay();
             });
 
+            // タッチスクロールやカーソル移動では自動再生を停止しない。
             startAutoPlay();
         </script>
         <script type="module" src="./admin.js"></script>
