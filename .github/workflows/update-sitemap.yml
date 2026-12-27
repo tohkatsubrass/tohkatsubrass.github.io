@@ -27,7 +27,7 @@ jobs:
         run: npm install
 
       - name: Generate article pages and sitemap
-        run: node scripts/generate-sitemap.mjs
+        run: node generate-sitemap.mjs
 
       - name: Commit generated files
         run: |
