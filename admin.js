@@ -647,6 +647,12 @@ function renderPostManager(root) {
       </label>
 
       <label class="tb-field">
+        画像ファイル名（任意）
+        <input id="tb-post-image" type="text" maxlength="180" placeholder="例：concert2026.jpg" autocomplete="off">
+        <small>画像はGitHubリポジトリの images フォルダに手動で追加してください。</small>
+      </label>
+
+      <label class="tb-field">
         タイトル
         <input id="tb-post-title" maxlength="100" required>
       </label>
@@ -753,11 +759,22 @@ function renderPostManager(root) {
       eventName: $("#tb-event-name", root).value.trim(),
       eventDate: $("#tb-event-date", root).value || "",
       eventLocation: $("#tb-event-location", root).value.trim(),
+      imageFile: $("#tb-post-image", root).value.trim(),
       updatedAt: serverTimestamp()
     };
 
     if (!data.categories.length) {
       setStatus("カテゴリーを1つ以上選択してください。", true);
+      return;
+    }
+
+    // パスではなくファイル名だけを受け付け、images フォルダ外への参照を防ぐ。
+    if (data.imageFile && (
+      /[\\/]/.test(data.imageFile) ||
+      data.imageFile === "." || data.imageFile === ".." ||
+      !/^[^?#]+\.(?:jpe?g|png|webp|gif)$/i.test(data.imageFile)
+    )) {
+      setStatus("画像ファイル名だけを入力してください（jpg、jpeg、png、webp、gif）。", true);
       return;
     }
 
@@ -800,6 +817,7 @@ function fillPostForm(post) {
   $("#tb-event-name", root).value = post.eventName || "";
   $("#tb-event-date", root).value = post.eventDate || "";
   $("#tb-event-location", root).value = post.eventLocation || "";
+  $("#tb-post-image", root).value = post.imageFile || "";
 
   $("#tb-post-form", root).scrollIntoView({
     behavior: "smooth",
@@ -1023,6 +1041,20 @@ function renderPosts() {
         text: "INFORMATION"
       })
     );
+
+    // 画像は GitHub リポジトリの images/ から読み込む。未設定なら画像要素を作らない。
+    const imageFile = String(post.imageFile || "").trim();
+    if (imageFile && !/[\\/]/.test(imageFile) && imageFile !== "." && imageFile !== "..") {
+      const image = el("img", {
+        class: "detail-image",
+        alt: post.title || "記事の写真",
+        loading: "lazy",
+        decoding: "async"
+      });
+      image.src = new URL(`./images/${encodeURIComponent(imageFile)}`, document.baseURI).href;
+      image.addEventListener("error", () => image.remove(), { once: true });
+      page.append(image);
+    }
 
     page.append(
       el("time", {
